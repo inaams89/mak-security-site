@@ -1,0 +1,20 @@
+{
+  "cleanUrls": false,
+  "trailingSlash": true,
+  "headers": [
+    { "source": "/wp-content/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
+    { "source": "/_next/static/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
+    { "source": "/(.*)", "headers": [
+      { "key": "X-Content-Type-Options", "value": "nosniff" },
+      { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+      { "key": "X-Frame-Options", "value": "SAMEORIGIN" }
+    ] }
+  ],
+  "redirects": [
+    { "source": "/dog-handling/", "destination": "/contact-us/", "permanent": false },
+    { "source": "/across-uk/", "destination": "/areas-covered/", "permanent": true },
+    { "source": "/feed/", "destination": "/news/", "permanent": true },
+    { "source": "/wp-admin/:path*", "destination": "/", "permanent": true },
+    { "source": "/wp-login.php", "destination": "/", "permanent": true }
+  ]
+}
