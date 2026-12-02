@@ -48,7 +48,7 @@ export default async function InnerPage({ params }: { params: Promise<Params> })
   return (
     <>
       <section className="page-header">
-        <img className="section-bg" src="/wp-content/uploads/2019/06/Mak-Security-Header.webp" alt="" fetchPriority="high" />
+        <img className="section-bg" src="/wp-content/uploads/2019/06/Mak-Security-Header.webp" srcSet="/wp-content/uploads/2019/06/Mak-Security-Header-800.webp 800w, /wp-content/uploads/2019/06/Mak-Security-Header.webp 1920w" sizes="100vw" alt="" fetchPriority="high" />
         <div className="container">
           <h1>{page.h1}</h1>
           {isPost && <p className="post-date">{formatDate(page.date!)} · <Link href="/news/">News</Link></p>}

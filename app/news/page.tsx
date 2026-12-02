@@ -14,14 +14,14 @@ export default function News() {
   return (
     <>
       <section className="page-header">
-        <img className="section-bg" src="/wp-content/uploads/2019/06/Mak-Security-Header.webp" alt="" fetchPriority="high" />
+        <img className="section-bg" src="/wp-content/uploads/2019/06/Mak-Security-Header.webp" srcSet="/wp-content/uploads/2019/06/Mak-Security-Header-800.webp 800w, /wp-content/uploads/2019/06/Mak-Security-Header.webp 1920w" sizes="100vw" alt="" fetchPriority="high" />
         <div className="container"><h1>News</h1></div>
       </section>
       <CallbackForm />
       <div className="container news-list">
         {posts.map((p) => (
           <article key={p.slug} className="news-card">
-            {p.image && <Link href={`/${p.slug}/`}><img src={p.image} alt="" loading="lazy" /></Link>}
+            {p.image && <Link href={`/${p.slug}/`} aria-label={p.h1}><img src={p.image} alt="" loading="lazy" /></Link>}
             <div>
               <h2><Link href={`/${p.slug}/`}>{p.h1}</Link></h2>
               <small>{formatDate(p.date!)}</small>

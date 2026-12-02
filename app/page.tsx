@@ -49,7 +49,7 @@ export default function Home() {
     <>
       <section className="hero" aria-label="Introduction">
         {slides.map((src, i) => (
-          <img key={src} className="hero-slide" src={src} alt="" loading={i === 0 ? "eager" : "lazy"} fetchPriority={i === 0 ? "high" : "low"} style={{ animationDelay: `${i * 6}s` }} />
+          <img key={src} className="hero-slide" src={src} srcSet={`${src.replace(".webp", "-800.webp")} 800w, ${src} 1920w`} sizes="100vw" alt="" loading={i === 0 ? "eager" : "lazy"} fetchPriority={i === 0 ? "high" : "low"} style={{ animationDelay: `${i * 6}s` }} />
         ))}
         <div className="hero-text">
           <h1>Looking for a professional security service?</h1>
@@ -119,7 +119,7 @@ export default function Home() {
         <div className="tiles">
           {services.map((s) => (
             <Link className="tile" key={s.label} href={s.href}>
-              <img src={s.img} alt={s.label} loading="lazy" decoding="async" />
+              <img src={s.img} alt="" loading="lazy" decoding="async" />
               <span>{s.label.toUpperCase()}</span>
             </Link>
           ))}

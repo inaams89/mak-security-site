@@ -47,19 +47,31 @@ def clean(html):
     html = re.sub(r'((?:<div class="step-card">.*?</div>){2,3})', r'<div class="steps">\1</div>', html)
     # service tiles: <a href><img data-bg><h5>..</h5></a>
     html = re.sub(r'<a href="([^"]*)"><img src="([^"]+)" data-bg="1">\s*<h5>(.*?)</h5></a>',
-                  lambda m: f'<a class="tile" href="{m.group(1)}"><img src="{webp(m.group(2))}" alt="{m.group(3).title()}" loading="lazy" decoding="async"><span>{m.group(3)}</span></a>', html)
+                  lambda m: f'<a class="tile" href="{m.group(1)}"><img src="{webp(m.group(2))}" alt="" loading="lazy" decoding="async"><span>{m.group(3)}</span></a>', html)
     html = re.sub(r'<img src="([^"]+)" data-bg="1">', lambda m: f'<img class="bg-img" src="{webp(m.group(1))}" alt="" loading="lazy" decoding="async">', html)
     html = re.sub(r'<img src="([^"]+)" alt="([^"]*)">', img_tag, html)
     html = re.sub(r'((?:<a class="tile".*?</a>\s*){2,})', r'<div class="tiles">\1</div>', html)
     html = html.replace('href="#"', 'href="/contact-us/"')
     # unwrap lightbox links to full-size images we don't host
     html = re.sub(r'<a href="/wp-content/[^"]+\.(?:jpe?g|png|gif)">(<img[^>]*>)</a>', r'\1', html)
+    # area link rows (e.g. Areas Covered) -> button row
+    html = re.sub(r'((?:<a href="/[^"]*/">[A-Z][A-Z &]+</a>){3,})', r'<div class="area-links">\1</div>', html)
+    # stray markdown pasted into WordPress (job vacancies)
+    html = re.sub(r'<p>#{1}\s+([^<]+)</p>', r'<h3>\1</h3>', html)
+    html = re.sub(r'<p>#{2,}\s+([^<]+)</p>', r'<h4>\1</h4>', html)
+    html = re.sub(r'((?:<p>-\s+[^<]+</p>)+)', lambda m: '<ul>' + re.sub(r'<p>-\s+([^<]+)</p>', r'<li>\1</li>', m.group(1)) + '</ul>', html)
     # only one H1 per page (the page header) — demote any H1 inside the body
     html = re.sub(r'<(/?)h1>', r'<\1h2>', html)
     # restore spaces lost around inline tags during scraping
     html = re.sub(r'([\w.,:;!?)])<(a|strong|em|b)([ >])', r'\1 <\2\3', html)
     html = re.sub(r'</(a|strong|em|b)>([\w(])', r'</\1> \2', html)
     return html
+
+for big in ["/wp-content/uploads/2019/06/Mak-Security_Services.jpg", "/wp-content/uploads/2019/08/Mak-Security.jpg",
+            "/wp-content/uploads/2019/08/Mak_Security_Home.jpg", "/wp-content/uploads/2019/06/Mak_Security_Services.jpg",
+            "/wp-content/uploads/2019/06/Mak-Security-Header.jpg", "/wp-content/uploads/2019/06/Mak-Security-Services-1.jpg"]:
+    im = Image.open(os.path.join(PUB, big.lstrip("/"))).convert("RGB")
+    im.resize((800, round(im.height * 800 / im.width))).save(os.path.join(PUB, re.sub(r"\.jpg$", "-800.webp", big.lstrip("/"))), "WEBP", quality=72, method=6)
 
 pages = {}
 for slug, p in data["pages"].items():
