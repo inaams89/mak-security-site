@@ -30,7 +30,7 @@ p { margin: 0 0 1em; }
 .red-title { color: var(--red); font-size: 32px; font-weight: 700; }
 .white-title { color: #fff; font-size: 26px; font-weight: 700; text-align: center; }
 .btn-red, .btn-outline { display: inline-block; font: 700 15px var(--heading); text-transform: uppercase; padding: 14px 30px; border-radius: 3px; transition: background .2s; }
-.btn-red { background: var(--red); color: #fff; }
+.btn-red { background: #d40500; color: #fff; }
 .btn-red:hover { background: var(--red-dark); text-decoration: none; }
 .btn-outline { border: 2px solid #fff; color: #fff; }
 .btn-outline:hover { background: #fff; color: #000; text-decoration: none; }

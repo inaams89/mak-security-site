@@ -4,7 +4,7 @@ import { useState } from "react";
 // Set NEXT_PUBLIC_FORM_ENDPOINT in Vercel (e.g. an n8n webhook URL) to receive call-back requests.
 const ENDPOINT = process.env.NEXT_PUBLIC_FORM_ENDPOINT;
 
-export default function CallbackForm() {
+export default function CallbackForm({ variant = "band" }: { variant?: "band" | "panel" }) {
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -29,8 +29,8 @@ export default function CallbackForm() {
   }
 
   return (
-    <section className="callback">
-      <div className="container">
+    <section className={variant === "band" ? "callback" : "callback callback--panel"}>
+      <div className={variant === "band" ? "container" : undefined}>
         {state === "sent" ? (
           <p className="callback-msg">Thank you — we&apos;ll call you back shortly.</p>
         ) : (
@@ -40,7 +40,7 @@ export default function CallbackForm() {
             <label>Subject *<input name="subject" required placeholder="Subject" /></label>
             <label>Phone *<input name="phone" type="tel" required placeholder="Enter your phone" autoComplete="tel" /></label>
             <input name="website" tabIndex={-1} autoComplete="off" className="hp" aria-hidden />
-            <button type="submit" disabled={state === "sending"}>{state === "sending" ? "Sending…" : "Request a call back"}</button>
+            <button type="submit" disabled={state === "sending"}>{state === "sending" ? "Sending…" : variant === "panel" ? "Ask for a call back" : "Request a call back"}</button>
           </form>
         )}
         {state === "error" && <p className="callback-msg">Sorry, that didn&apos;t send. Please call 0161 223 7281.</p>}

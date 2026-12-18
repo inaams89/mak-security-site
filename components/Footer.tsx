@@ -34,8 +34,6 @@ export default function Footer() {
   const posts = newsPosts().slice(0, 3);
   return (
     <>
-      <Testimonials />
-      <CtaBand />
       <footer className="site-footer">
         <div className="container footer-cols">
           <div>

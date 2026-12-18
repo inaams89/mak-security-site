@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import CallbackForm from "@/components/CallbackForm";
+import { Testimonials, CtaBand } from "@/components/Footer";
 import { newsPosts, excerpt, formatDate } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -31,6 +32,8 @@ export default function News() {
           </article>
         ))}
       </div>
+      <Testimonials />
+      <CtaBand />
     </>
   );
 }

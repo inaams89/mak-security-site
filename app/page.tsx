@@ -1,8 +1,10 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import "@fontsource-variable/archivo/wdth.css";
+import "./home.css";
 import CallbackForm from "@/components/CallbackForm";
-import Icon from "@/components/Icon";
-import { company, services } from "@/lib/site";
+import { company } from "@/lib/site";
+import { newsPosts } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "MAK Security Services Manchester London - SIA Approved",
@@ -10,156 +12,251 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-const slides = [
-  "/wp-content/uploads/2019/06/Mak-Security_Services.webp",
-  "/wp-content/uploads/2019/08/Mak-Security.webp",
-  "/wp-content/uploads/2019/08/Mak_Security_Home.webp",
-  "/wp-content/uploads/2019/06/Mak_Security_Services.webp",
+// Every line below comes from MAK's own published pages. Do not add claims that aren't there.
+const services = [
+  { name: "Manned guarding", href: "/manned-guarding/", text: "SIA licensed officers for commercial, construction, retail, residential and empty sites." },
+  { name: "Key holding and alarm response", href: "/key-holding/", text: "We hold your keys and go to your premises when the alarm goes off, day or night." },
+  { name: "Mobile patrols", href: "/mobile-security-manchester/", text: "Marked vehicles checking your site through the night." },
+  { name: "Event security", href: "/event-security/", text: "Security staff for events in Manchester, Liverpool and the North West." },
+  { name: "CCTV", href: "/cctv/", text: "Camera systems chosen for your site, from simple set-ups to bespoke ones." },
+  { name: "Car park management", href: "/car-park-management/", text: "Enforcement, signage, permits and traffic management for private car parks." },
+  { name: "Facility management", href: "/facility-management/", text: "Day-to-day running of commercial and office buildings alongside their security." },
+  { name: "Concrete block hire", href: "/concrete-block-hire/", text: "Blocks delivered to close off land and entrances, short or long term." },
+  { name: "Court enforcement", href: "/court-enforcement/", text: "Enforcement agents to carry out High Court orders across the North West." },
 ];
 
-const benefits = [
-  ["Top-class security services", "user"],
-  ["Dedicated account managers", "tie"],
-  ["24 Hour Control Room facility", "users"],
-  ["Latest GPS tracking facility", "globe"],
-  ["Rapid response time", "clock"],
-  ["Same day setup", "check"],
-  ["Real time incident report", "clipboard"],
-  ["Around the clock service", "clock"],
+const shift = [
+  { title: "A call before every shift", text: "The control room checks each officer is on site and ready before the shift begins." },
+  { title: "GPS tracking", text: "We know where officers and patrol vehicles are throughout the shift." },
+  { title: "Incident reports as they happen", text: "When something happens on your site, you hear about it straight away." },
+  { title: "A control room that never closes", text: "Our Manchester control room is staffed 24 hours a day, every day of the year." },
 ];
 
-const why = [
-  "Top-class security services", "Latest GPS tracking facility", "Dedicated account managers", "Rapid response time",
-  "Around the clock service", "Real-time incident reports", "Same day setup", "SIA approved company since 2009",
-  "24-hour manned control room", "Always use cutting edge technology", "Pre start shift check calls", "Bespoke services",
-  "Cost-Effective Solutions", "Experienced management team with over 50 years experience in the security industry.",
-  "Management team with over 30 years of front line Police experience working for the Greater Manchester Police.",
+const steps = [
+  { img: "/img/home/survey", w: 880, h: 689, alt: "MAK Security warning sign on a fenced site in Manchester", title: "We visit your site", text: "A free survey and risk assessment, with no obligation. We walk the site with you and agree what it needs.", link: true },
+  { img: "/img/home/site", w: 1000, h: 750, alt: "MAK Security van parked inside a secured yard", title: "We train before we start", text: "Officers are trained on your site before they are deployed. For CCTV or patrol systems, we install first." },
+  { img: "/img/home/response", w: 733, h: 550, alt: "MAK Security alarm response vans", title: "One person looks after you", text: "You get a dedicated account manager, available 24/7, for as long as we work for you." },
+];
+
+const quotes = [
+  { quote: "We have been working with Mak Security for over two years now and we are very pleased with the service we receive. They are reliable, professional and trustworthy.", name: "Nick", org: "GFM" },
+  { quote: "In prior years, with the other provider I had to become involved in making security decisions myself. You guys did not require any input from me, which was a change.", name: "Kevin Wright", org: "Pride Bolton" },
+  { quote: "Cannot fault the service provided when needed. Fantastic to deal with!", name: "Jo", org: "Loxley Homes" },
+];
+
+const areas = [
+  { name: "Manchester", href: "/manchester/" },
+  { name: "Merseyside", href: "/mersey-side/" },
+  { name: "Cheshire", href: "/cheshire/" },
+  { name: "Lancashire", href: "/lancashire/" },
+  { name: "Staffordshire", href: "/staffordshire/" },
+];
+
+const offices = [
+  { name: "Manchester, head office", addr: "Manor House, Manor Street, Manchester M34 5JG" },
+  { name: "Warrington", addr: "Suite 20d, The Genesis Centre, Birchwood WA3 7BH" },
+  { name: "Birmingham", addr: "Guard House, 1142 Stratford Road, Birmingham B28 8AE" },
+  { name: "Stoke-on-Trent", addr: "Citibase, Copthall House, King Street ST5 1EL" },
+  { name: "Belfast", addr: "19 Arthur Street, Belfast" },
 ];
 
 const accreditations = [
   { src: "/wp-content/uploads/2019/06/SIA-Logo.webp", alt: "SIA Approved Contractor", href: company.siaLink },
-  { src: "/wp-content/uploads/2019/06/ICO-logo.webp", alt: "ICO registered", href: "https://ico.org.uk/" },
-  { src: "/wp-content/uploads/2024/08/3-2.webp", alt: "NASDU", href: undefined },
-  { src: "/wp-content/uploads/2024/08/5-1.webp", alt: "Cyber Essentials certified", href: "https://registry.blockmarktech.com/certificates/59f21262-6037-4f93-ad09-cba583811ca2/" },
   { src: "/wp-content/uploads/2019/06/Safe-Contractor.webp", alt: "SafeContractor approved", href: "https://www.safecontractor.com/" },
+  { src: "/wp-content/uploads/2024/08/5-1.webp", alt: "Cyber Essentials certified", href: "https://registry.blockmarktech.com/certificates/59f21262-6037-4f93-ad09-cba583811ca2/" },
+  { src: "/wp-content/uploads/2024/08/3-2.webp", alt: "NASDU" },
+  { src: "/wp-content/uploads/2019/06/ICO-logo.webp", alt: "Registered with the ICO", href: "https://ico.org.uk/" },
 ];
 
+const fmtDate = (d: string) => new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+
 export default function Home() {
+  const posts = newsPosts().slice(0, 3);
   return (
-    <>
-      <section className="hero" aria-label="Introduction">
-        {slides.map((src, i) => (
-          <img key={src} className="hero-slide" src={src} srcSet={`${src.replace(".webp", "-800.webp")} 800w, ${src} 1920w`} sizes="100vw" alt="" loading={i === 0 ? "eager" : "lazy"} fetchPriority={i === 0 ? "high" : "low"} style={{ animationDelay: `${i * 6}s` }} />
-        ))}
-        <div className="hero-text">
-          <h1>Looking for a professional security service?</h1>
-          <p className="hero-sub">MAK Security is a leading security services company based in Manchester &amp; Liverpool</p>
-          <p className="hero-sub2">Serving commercial &amp; domestic clients across the North West</p>
-          <div className="hero-ctas">
-            <a className="btn-red" href={company.phoneHref}>CALL - {company.phone}</a>
-            <Link className="btn-outline" href="/contact-us/">CONTACT US</Link>
+    <div className="h">
+      {/* 1. Opening */}
+      <section className="h-hero">
+        <div className="h-wrap h-hero__text">
+          <h1>Security officers for sites across the North West</h1>
+          <div className="h-hero__side">
+            <p className="h-lead">SIA approved contractor since 2009, with a Manchester control room staffed 24 hours a day.</p>
+            <div className="h-actions">
+              <a className="h-btn h-btn--main" href="#quote">Book a free site survey</a>
+              <a className="h-btn h-btn--line" href={company.phoneHref}>Call {company.phone}</a>
+            </div>
           </div>
         </div>
+        <div className="h-wrap">
+          <img
+            className="h-hero__photo"
+            src="/img/home/hero-1300.webp"
+            srcSet="/img/home/hero-760.webp 760w, /img/home/hero-1300.webp 1300w"
+            sizes="(max-width: 1300px) 100vw, 1240px"
+            width={1300}
+            height={550}
+            alt="A MAK Security officer in hi-vis beside a police officer and the MAK patrol car"
+            fetchPriority="high"
+          />
+        </div>
       </section>
 
-      <section className="sia-band">
-        <div className="container sia-inner">
-          <a href={company.siaLink} target="_blank" rel="noopener">
-            <img src="/wp-content/uploads/2019/11/SIA-Approved-Contractor-300x298.webp" alt="SIA Approved Contractor" width="150" height="149" />
-          </a>
-          <div>
-            <h2 className="red-title">Sia Approved Security Experts</h2>
-            <p className="sia-sub">Proudly servicing clients in Manchester, Liverpool,<br />and the North West!</p>
+      {/* 2. Services */}
+      <section className="h-sec">
+        <div className="h-wrap">
+          <div className="h-head">
+            <h2>What we provide</h2>
+            <p className="h-lead">Most clients start with guarding or key holding and add the rest as they need it.</p>
           </div>
+          <ul className="h-services">
+            {services.map((s) => (
+              <li key={s.href}>
+                <Link href={s.href}>
+                  <h3>{s.name}</h3>
+                  <p>{s.text}</p>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      <CallbackForm />
-
-      <section className="about container">
-        <img src="/wp-content/uploads/2019/06/Mak-Security-Van.webp" alt="Mak Security Van" width="1024" height="704" loading="lazy" />
-        <div>
-          <h2 className="red-title">About MAK Security</h2>
-          <p>MAK Security Services implements new ways to improve business continuity, remove service disruptions and proactively locates problems before they escalate. A proactive, continuous approach along with having the knowledge gained through experience is the only way a company can measure and improve their network security posture.</p>
-          <h3>Accredited Services For You</h3>
-          <p>MAK Security is an SIA approved company for <Link href="/manned-guarding/">Security Guarding</Link> &amp; <Link href="/key-holding/">Key Holding</Link> and has been since its inception in 2009. MAK is ISO900, ISO14001 and BS 7984:2020 registered and holds accreditation with the Safe Contractor to enhance health and safety procedures and fill maximum employers and public liability insurance. MAK has a management team that consists of over 50 years of experience in the Security Industry. So, rest assured you&apos;re in great hands with MAK Security.</p>
-          <p>MAK’s portfolio of clients and services is always increasing but we are more concerned about retaining our clients through simple hard work and this is what differentiates MAK from other security companies.</p>
+      {/* 3. Who runs it */}
+      <section className="h-sec h-ink">
+        <div className="h-wrap h-split">
+          <div className="h-split__text">
+            <h2>Managed by people who have policed these streets</h2>
+            <p className="h-lead">Our management team has more than 30 years of front-line experience with Greater Manchester Police, and over 50 years in the security industry.</p>
+            <p>Every officer is SIA licensed and vetted to BS 7858. Before they start on any site, they are trained by our SIA level 3 trainer and our in-house training manager.</p>
+          </div>
+          <img className="h-split__photo" src="/img/home/supervisor-440.webp" width={440} height={550} alt="A MAK Security supervisor in a hi-vis vest beside a police officer" loading="lazy" decoding="async" />
         </div>
       </section>
 
-      <section className="process container">
-        <div><span className="icon"><Icon name="map" size={46} /></span><h3>#1 Site<br />Visit</h3><p>Request a <Link href="/contact-us/">free no obligation quotation</Link>. We will complete a full site survey, risk assessment and discuss your security requirements.</p></div>
-        <div><span className="icon"><Icon name="handshake" size={46} /></span><h3>#2 Service Delivery</h3><p>Complete the installation (CCTV or patrol systems) or onsite training (manned guarding/mobile services) before deployment.</p></div>
-        <div><span className="icon"><Icon name="headset" size={46} /></span><h3>#3 Friendly Support</h3><p>Throughout the process of service delivery or deployment, a dedicated account manager will be assigned to you and readily available 24/7.</p></div>
+      {/* 4. How it starts */}
+      <section className="h-sec">
+        <div className="h-wrap">
+          <div className="h-head">
+            <h2>How we start on your site</h2>
+          </div>
+          <ol className="h-steps">
+            {steps.map((s) => (
+              <li key={s.title}>
+                <img src={`${s.img}-560.webp`} srcSet={`${s.img}-560.webp 560w, ${s.img}-${s.w}.webp ${s.w}w`} sizes="(max-width: 900px) 100vw, 520px" width={s.w} height={s.h} alt={s.alt} loading="lazy" decoding="async" />
+                <div>
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                  {s.link && <a className="h-text-link" href="#quote">Book your free survey</a>}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
       </section>
 
-      <section className="benefits">
-        <img className="section-bg" src="/wp-content/uploads/2019/06/Mak-Security-Services-1.webp" alt="" loading="lazy" />
-        <div className="container benefits-inner">
+      {/* 5. Every shift */}
+      <section className="h-sec h-tint">
+        <div className="h-wrap h-shift">
+          <div className="h-head">
+            <h2>What happens on every shift</h2>
+            <p className="h-lead">The same checks run on every site, whether it has one officer or twenty.</p>
+          </div>
+          <dl>
+            {shift.map((s) => (
+              <div key={s.title}>
+                <dt>{s.title}</dt>
+                <dd>{s.text}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      {/* 6. Approved contractor */}
+      <section className="h-sec">
+        <div className="h-wrap h-approved">
           <div>
-            <h3 className="white-title">The Benefits</h3>
-            <ul className="benefit-grid">
-              {benefits.map(([label, icon]) => (
-                <li key={label}><span className="benefit-icon"><Icon name={icon} /></span>{label}</li>
-              ))}
+            <h2>Approved by the SIA since 2009</h2>
+            <p className="h-lead">The government checks approved contractors against 78 areas of their business, from staff training to finances and health and safety.</p>
+            <p>We hold approved contractor status for security guarding and key holding. You can check it on the <a href={company.siaLink} target="_blank" rel="noopener">SIA public register</a>.</p>
+          </div>
+          <ul className="h-logos" aria-label="Accreditations">
+            {accreditations.map((a) => (
+              <li key={a.src}>
+                {a.href ? (
+                  <a href={a.href} target="_blank" rel="noopener"><img src={a.src} alt={a.alt} loading="lazy" decoding="async" /></a>
+                ) : (
+                  <img src={a.src} alt={a.alt} loading="lazy" decoding="async" />
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* 7. Clients */}
+      <section className="h-sec h-ink">
+        <div className="h-wrap">
+          <div className="h-head">
+            <h2>What clients say</h2>
+          </div>
+          <div className="h-quotes">
+            {quotes.map((q, i) => (
+              <figure key={q.name} className={i === 0 ? "h-quote h-quote--lead" : "h-quote"}>
+                <blockquote>{q.quote}</blockquote>
+                <figcaption>{q.name}, {q.org}</figcaption>
+              </figure>
+            ))}
+          </div>
+          <Link className="h-text-link h-text-link--light" href="/testimonials/">Read more from clients</Link>
+        </div>
+      </section>
+
+      {/* 8. Where */}
+      <section className="h-sec">
+        <div className="h-wrap h-where">
+          <div>
+            <h2>Where we work</h2>
+            <p className="h-lead">Based in Manchester and covering the North West, with regional offices across the UK.</p>
+            <ul className="h-areas">
+              {areas.map((a) => <li key={a.href}><Link href={a.href}>{a.name}</Link></li>)}
             </ul>
           </div>
-          <div>
-            <h2 className="why-title">Why choose MAK Security?</h2>
-            <hr />
-            <p>Based in Manchester - MAK Security is a reputable security services company serving clients across the North West. We are experts in implementing security procedures to proactively prevent theft and crime.</p>
-            <ul className="why-list">{why.map((w) => <li key={w}>» {w}</li>)}</ul>
+          <ul className="h-offices">
+            {offices.map((o) => (
+              <li key={o.name}><strong>{o.name}</strong><span>{o.addr}</span></li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* 9. News */}
+      <section className="h-sec h-tint">
+        <div className="h-wrap">
+          <div className="h-head h-head--row">
+            <h2>Security news</h2>
+            <Link className="h-text-link" href="/news/">All news</Link>
           </div>
+          <ul className="h-news">
+            {posts.map((p) => (
+              <li key={p.slug}>
+                <time dateTime={p.date}>{fmtDate(p.date!)}</time>
+                <Link href={`/${p.slug}/`}>{p.h1}</Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      <section className="our-services container">
-        <h2 className="red-title center">Our Services</h2>
-        <p className="center">We supply and manage trained SIA licensed Security Officers who specialise in <Link href="/manned-guarding/">Manned Security Guarding</Link>, <Link href="/event-security/">Event Security</Link> and Mobile Patrolling - so you can be rest assured that your property is well guarded. We also specialise in the following:</p>
-        <div className="tiles">
-          {services.map((s) => (
-            <Link className="tile" key={s.label} href={s.href}>
-              <img src={s.img} alt="" loading="lazy" decoding="async" />
-              <span>{s.label.toUpperCase()}</span>
-            </Link>
-          ))}
+      {/* 10. Close */}
+      <section className="h-sec h-close" id="quote">
+        <div className="h-wrap h-close__grid">
+          <div>
+            <h2>Book a free site survey</h2>
+            <p className="h-lead">Leave your details and we will call you back to arrange a visit. Or call us now on <a href={company.phoneHref}>{company.phone}</a>.</p>
+          </div>
+          <CallbackForm variant="panel" />
         </div>
       </section>
-
-      <section className="sia-choose">
-        <div className="container narrow center">
-          <a href={company.siaLink} target="_blank" rel="noopener"><img src="/wp-content/uploads/2021/01/sia-approved-logo-300x222.webp" alt="sia approved contractor" width="110" height="81" loading="lazy" /></a>
-          <h2 className="red-title">Choose an SIA approved contractor.</h2>
-          <p>When you hire a private security company you have a choice between a government-approved contractor or a company that has not been approved. The Government assesses contractors against 78 different areas of their business. These cover topics as diverse as staff training, financial management, and the company&apos;s health and safety policies. For more information on the SIA Approved Contractor certification please click <a href="https://www.gov.uk/guidance/choosing-an-sia-approved-contractor" target="_blank" rel="noopener">HERE</a>.</p>
-        </div>
-      </section>
-
-      <section className="director container">
-        <h2 className="red-title">Director Message</h2>
-        <p>&quot;Welcome to the MAK <Link href="/manchester/">Security Manchester</Link> web page. MAK Security aims to ensure a safe environment, in which members of our community can live and work safely. We are part of a generation that believes, understands the security needs and demands of the society around us. Our reputation has been obtained by our meticulous attention to detail, our rigorous training procedures, the relationships we have built with an ever-growing workforce and above all else - customer satisfaction.</p>
-        <p>I cannot express my appreciation enough for the progress that we made in recent years, for the hard work, dedication, and delivery to the highest quality of service to our customers by the team at MAK&quot;</p>
-      </section>
-
-      <section className="social container center">
-        <h2 className="red-title">Mak Security On Social Media</h2>
-        <div className="social-icons">
-          <a href={company.social.facebook} target="_blank" rel="noopener"><img src="/wp-content/uploads/2019/10/Facebook-Logo.webp" alt="Mak Security on Facebook" width="60" height="60" loading="lazy" /></a>
-          <a href={company.social.instagram} target="_blank" rel="noopener"><img src="/wp-content/uploads/2019/10/Instagram-Logo.webp" alt="Mak Security on Instagram" width="60" height="60" loading="lazy" /></a>
-          <a href={company.social.twitter} target="_blank" rel="noopener"><img src="/wp-content/uploads/2019/10/Twitter-Logo.webp" alt="Mak Security on Twitter" width="60" height="60" loading="lazy" /></a>
-          <a href={company.social.linkedin} target="_blank" rel="noopener"><img src="/wp-content/uploads/2019/10/LinkedIn-Logo.webp" alt="Mak Security on LinkedIn" width="60" height="60" loading="lazy" /></a>
-        </div>
-      </section>
-
-      <section className="accreditations container center">
-        <h2 className="red-title">Accreditations</h2>
-        <div className="accred-logos">
-          {accreditations.map((a) => {
-            const img = <img src={a.src} alt={a.alt} loading="lazy" />;
-            return a.href ? <a key={a.src} href={a.href} target="_blank" rel="noopener">{img}</a> : <span key={a.src}>{img}</span>;
-          })}
-        </div>
-        <p className="small">MAK Integrated Services holds SIA approved contractor status for the provision of Security Guarding and Key Holding Services.</p>
-      </section>
-    </>
+    </div>
   );
 }

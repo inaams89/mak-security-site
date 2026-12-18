@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import CallbackForm from "@/components/CallbackForm";
+import { Testimonials, CtaBand } from "@/components/Footer";
 import { allSlugs, getPage, formatDate } from "@/lib/content";
 import { SITE_URL } from "@/lib/site";
 
@@ -57,6 +58,8 @@ export default async function InnerPage({ params }: { params: Promise<Params> })
       <CallbackForm />
       <article className={`entry container${isPost ? " narrow" : ""}`} dangerouslySetInnerHTML={{ __html: page.html }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(article ? [crumbs, article] : crumbs) }} />
+      <Testimonials />
+      <CtaBand />
     </>
   );
 }
